@@ -1,0 +1,20 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.png binary
+*.stl binary
+*.wasm binary
+*.ttf binary
+*.pfb binary
+*.bcmap binary
+*.icc binary
+*.gz binary
+vendor/** -text
+notices/** -text
+LICENSE.upstream -text
+*.cmd text eol=crlf
+*.xml text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.obj -text linguist-vendored
