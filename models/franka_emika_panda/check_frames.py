@@ -37,7 +37,8 @@ def verify():
             p,r = measure(d,name)
             angle = 2*np.arcsin(min(1.0,np.linalg.norm(r-ori)/np.sqrt(8)))
             errors[name].append((1000*np.linalg.norm(p-ref),np.degrees(angle)))
-            np.testing.assert_allclose(p,d.sensor(name+"_framepos").data,atol=1e-10)
+            if not np.allclose(p, d.sensor(name+"_framepos").data, rtol=1e-7, atol=1e-10):
+                raise AssertionError(f"{name} position disagrees with the frame sensor")
     result = {"version":mj.__version__,"hardware_validation":False,
               "note":"Kinematic agreement with nominal Franka URDF only. Joint samples are not collision-filtered trajectories.",
               "poses":len(poses),"seed":1213, "home_tcp_mm":(refpos*1000).tolist()}

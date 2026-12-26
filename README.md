@@ -1,5 +1,9 @@
 # Panda Sim · 机械臂抓放练习
 
+**[下载 Windows x64 便携版](https://github.com/KaymasterTX/panda-sim/releases/latest)**。在 Assets 中选择 `panda-sim-v1.0.0-win-x64.zip`，将整个文件夹解压到本机短路径，双击 **`Panda Play.cmd`**，按 **P** 观看抓放演示。便携版自带 Python、MuJoCo 和模型，可离线运行。GitHub 自动生成的 Source code 压缩包需要自行安装依赖。
+
+首次使用建议在 Windows 10 或 11 的 x64 桌面上运行。需要支持 OpenGL 的显卡驱动和 Microsoft Visual C++ x64 运行库。若启动提示缺少 `MSVCP140` 组件，可从[微软官方下载页](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist)获取对应的 x64 运行库。启动器不会自动安装软件或修改系统设置。
+
 在 MuJoCo 中操纵七轴 Panda 机械臂，把橙色方块从桌面移到绿色目标区。夹爪依靠接触力和摩擦搬运方块，夹偏了会滑落。模型和网格已包含在仓库里。
 
 | 选择 | Panda Play | Panda Studio |
@@ -13,7 +17,19 @@
 
 **仅供教学仿真。** 程序不连接实物机械臂、相机或控制器。练习范围、摩擦参数和力矩读数未经过实机校准，不能将示例轨迹和控制参数用于真机。
 
-## 安装
+## 使用便携版
+
+进阶界面请双击 `Panda Studio.cmd`。想先检查仿真能否正常计算，可在解压目录打开 PowerShell 执行下列命令。前两项成功会显示 `PASS`，第三项会输出包含 `"poses": 101` 的 JSON。它们均不打开三维窗口。
+
+```powershell
+& '.\Panda Play.cmd' --test
+& '.\Panda Studio.cmd' --test
+.\runtime\python.exe -B models\franka_emika_panda\check_frames.py
+```
+
+若 Play 提示缺少中文字体，请先指定自己有权使用的中文 TTF 或 TTC 字体。将路径填入当前 PowerShell 窗口的 `$env:PANDA_FONT` 后，从该窗口运行 `& '.\Panda Play.cmd'`。
+
+## 从源码安装
 
 建议使用 Windows x64、CPython 3.13 和支持 OpenGL 的桌面。下载源码并解压，在项目根目录打开 PowerShell，运行以下三条命令。首次安装需要访问 Python 软件包索引。
 
@@ -23,9 +39,9 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -B play\panda_play.py --test
 ```
 
-看到 `PASS` 后即可双击启动。脚本优先使用项目的 `.venv`，也可以从已安装依赖的环境执行 `python play/panda_play.py` 或 `python play/panda_studio.py`。两个入口各自拥有独立的仿真状态。Studio 的插件 API 按 MuJoCo 4.1.0 编写，请保留版本约束。
+看到 `PASS` 后即可双击启动。脚本依次查找便携版的 `runtime`、项目的 `.venv` 和系统 Python。也可从已安装依赖的环境执行 `python play/panda_play.py` 或 `python play/panda_studio.py`。两个入口各自拥有独立的仿真状态。Studio 的插件 API 按 MuJoCo 4.1.0 编写，请保留版本约束。
 
-若 Play 无法加载微软雅黑，可在同一 PowerShell 窗口将环境变量 `PANDA_FONT` 设为本机有权使用的中文 TTF 或 TTC 字体路径，再运行脚本。字体不随本仓库发布。
+若 Play 无法加载微软雅黑，可按上方便携版说明设置 `PANDA_FONT`。本项目不分发微软雅黑。
 
 ## 第一次抓取
 

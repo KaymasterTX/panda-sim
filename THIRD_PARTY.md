@@ -15,9 +15,15 @@
 
 `panda_lab.py` 和 `check_frames.py` 为配套程序。坐标推导参考 [Franka 关节定义](https://github.com/frankarobotics/franka_ros/blob/develop/franka_description/robots/common/franka_arm.xacro) 及 [手部安装方向](https://github.com/frankarobotics/franka_ros/blob/develop/franka_description/robots/common/franka_robot.xacro)。
 
-## 另行安装的运行依赖
+## Windows x64 便携版
 
-仓库不包含 Python 解释器、字体、MuJoCo 运行库或其他软件包。安装和分发这些依赖时，请分别遵守对应版本的许可及所附第三方声明。
+Release 便携包包含 CPython 3.13.17 x64、MuJoCo 4.1.0 的桌面组件、NumPy 2.2.6、GLFW Python 绑定 2.11.1 和 Pillow 12.0.0。仅打包本机桌面运行所需的组件，未提供浏览器版 Studio、开发环境或完整的第三方软件发行版。保留上游文件的原有许可，详见解压目录中的 `runtime/LICENSE.txt` 和 `notices/`。
+
+Studio 自带的界面字体随其资源提供。Play 使用用户系统上的中文字体。Microsoft Visual C++ x64 运行库及显卡驱动由系统提供。
+
+## 从源码安装的运行依赖
+
+GitHub 源码包不含 Python 解释器、字体、MuJoCo 运行库或其他软件包。安装和分发这些依赖时，请分别遵守对应版本的许可及所附第三方声明。
 
 - [MuJoCo 4.1.0](https://pypi.org/project/mujoco/4.1.0/) 及 [Studio 插件接口](https://mujoco.readthedocs.io/en/4.1.0/studio/python_plugins.html)
 - [NumPy](https://numpy.org/doc/stable/license.html)
